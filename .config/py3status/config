@@ -149,7 +149,7 @@ lm_sensors T14s {
 
 weather_owm {
     api_key = shell(cat /home/vk/.local/share/owm.key)
-    city = 'Prague'
+    location = (shell(cat /home/vk/.local/share/weather-lon.txt), shell(cat /home/vk/.local/share/weather-lat.txt))
     lang = 'cz'
     format = '{icon} {temperature}'
     icon_sun = '☀️'
