@@ -63,13 +63,14 @@ _GEN_PROMPT()
         LAST_COMMAND_DURATION=" ($(_FORMAT_EXEC_TIME $((CURRENT_TIME - _COMMAND_START_TIME))))"
     fi
 
+    # shellcheck disable=SC2033
     if GIT_ROOT_DIR="$(timeout 0.1 git rev-parse --show-toplevel 2> /dev/null)"; then
         local BASH_REMATCH
         if [[ "$GIT_ROOT_DIR" != "$HOME" ]]; then
             GIT_INFO=" $(git branch | sed -r -n '/^\* /{s/\* //;s/HEAD detached (at|from) //;p}' | tr -d '()')"
             local REMOTE_BRANCH="${GIT_INFO# }"
             local REF_TO_MATCH="$(git rev-parse --verify "origin/${REMOTE_BRANCH#origin/}" -- 2>/dev/null || ([[ "${REMOTE_BRANCH#origin/}" =~ [0-9a-f]{7,40} ]] && git rev-parse --verify "${REMOTE_BRANCH#origin/}" -- 2>/dev/null) || echo "")"
-            if ! [[ "${GIT_INFO# }" =~ rebasing ]] && ! [[ "${GIT_INFO# }" =~ "bisect started" ]] && [[ "$REF_TO_MATCH" = "$(git rev-parse HEAD)" ]]; then
+            if ! [[ "${GIT_INFO# }" =~ rebasing ]] && ! [[ "${GIT_INFO# }" =~ "bisect started" ]] && [[ "$REF_TO_MATCH" == "$(git rev-parse HEAD)" ]]; then
                 GIT_INFO+="="
             fi
         else
@@ -78,6 +79,7 @@ _GEN_PROMPT()
             fi
         fi
         local GIT_SYMBOLS=""
+        # shellcheck disable=SC2033
         timeout 0.1 git diff --quiet > /dev/null
         local RET="$?"
         if [[ "$RET" != 0 ]]; then
@@ -87,6 +89,7 @@ _GEN_PROMPT()
                 GIT_SYMBOLS+="?"
             fi
         fi
+        # shellcheck disable=SC2033
         timeout 0.1 git diff --cached --quiet > /dev/null
         local RET="$?"
         if [[ "$RET" != 0 ]]; then
@@ -121,7 +124,7 @@ _GEN_PROMPT()
 
 _SAVE_STARTUP_TIME()
 {
-    if [[ "$BASH_COMMAND" = "$PROMPT_COMMAND" ]]; then
+    if [[ "$BASH_COMMAND" == "$PROMPT_COMMAND" ]]; then
         return
     fi
     _COMMAND_START_TIME="$(date '+%s%3N' | tr -d '\n')"

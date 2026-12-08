@@ -14,18 +14,18 @@ BASH_BLUE_BOLD="${BASH_COLOR_BOLD}${BASH_COLOR_BLUE}"
 
 rm()
 {
-    if [[ "$1" = "-rf" ]] && [[ "$#" -gt "1" ]]; then
+    if [[ "$1" == "-rf" ]] && [[ "$#" -gt "1" ]]; then
         shift
         local DIRNAME="$(dirname "$(realpath -- "$1")")"
         local REQUEST="$({ for i in "$@"; do printf '%s\0' "$i"; done; } | xargs -0 realpath -- | sort)"
         local COMPARE_TO="$({ for i in "$DIRNAME"/*; do printf '%s\0' "$i"; done; } | xargs -0 realpath -- | sort)"
-        if [[ "$REQUEST" = "$COMPARE_TO" ]]; then
-            if [[ "$DIRNAME" = "$HOME" ]]; then
+        if [[ "$REQUEST" == "$COMPARE_TO" ]]; then
+            if [[ "$DIRNAME" == "$HOME" ]]; then
                 echo "${BASH_COLOR_BOLD}${BASH_COLOR_RED}You were about to remove everything in your home directory.${BASH_COLOR_NORMAL}"
                 echo 'Aborting.'
                 return 1
             fi
-            if [[ "${*: -1}" = "*" ]]; then
+            if [[ "${*: -1}" == "*" ]]; then
                 local COUNT=0
             else
                 local COUNT="$#"
@@ -108,7 +108,7 @@ __ask_user_to_run() {
         exit "$CODE"
     fi
 
-    [[ "${REPLY}" = "y" ]] || exit "$CODE"
+    [[ "${REPLY}" == "y" ]] || exit "$CODE"
 
     echo "${NEW_COMMAND}"
     bash -c "${NEW_COMMAND}"
@@ -183,6 +183,7 @@ __impl_fix_command() {
 }
 
 # I am making this a bash function so that it doesn't mess with non-interactive scripts.
+# shellcheck disable=SC2032
 git() (
     __impl_fix_command git "$@"
 )
