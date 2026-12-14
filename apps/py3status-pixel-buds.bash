@@ -51,7 +51,7 @@ format_battery() {
 
     echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}%"
 
-    if [[ "$LABEL" = C && "$CASE_CHARGING" = on ]]; then
+    if [[ "$LABEL" == C && "$CASE_CHARGING" == on ]]; then
         echo -n "🗲]"
     else
         echo -n "]"
@@ -74,7 +74,7 @@ BATTERY_LABELS=()
 if ! bluetoothctl devices Connected | grep 'Pixel Buds Pro' &> /dev/null; then
     CONNECTED=0
     get_disconnected_battery
-    if [[ "$CASE_CHARGING" = on || "$CASE" -le 50 ]]; then
+    if [[ "$CASE_CHARGING" == on || "$CASE" -le 50 ]]; then
         add_battery_label C "$CASE"
     fi
 else
@@ -91,7 +91,7 @@ for LABEL in "${BATTERY_LABELS[@]}"; do
 done
 
 if [[ "$CONNECTED" -eq 1 ]]; then
-    if ANC="$(pbpctrl get anc)" && [[ "$ANC" = active ]]; then
+    if ANC="$(pbpctrl get anc)" && [[ "$ANC" == active ]]; then
         OUTPUT_PARTS+=("[\?color=lightblue&show 🔕]")
     fi
     pactl list | grep -F 'High Fidelity Playback (A2DP Sink,' &> /dev/null || OUTPUT_PARTS+=("[\?color=salmon&show A2DP unavailable!]")
