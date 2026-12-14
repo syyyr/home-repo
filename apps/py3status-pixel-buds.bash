@@ -34,19 +34,13 @@ get_disconnected_battery() {
 get_connected_battery() {
     local BATTERY_INFO
 
-    CASE_CHARGING="$(get_ha_battery binary_sensor.pixel_buds_case_charging_last)"
+    get_disconnected_battery
 
     if ! BATTERY_INFO="$(pbpctrl show battery)"; then
         LEFT="$(get_ha_battery sensor.pixel_buds_left_battery_last)"
-        CASE="$(get_ha_battery sensor.pixel_buds_case_battery_last)"
         RIGHT="$(get_ha_battery sensor.pixel_buds_right_battery_last)"
     else
         LEFT="$(grep "left bud:" <<< "$BATTERY_INFO" | grep -o '[0-9]*')"
-
-        if ! CASE="$(grep "case:" <<< "$BATTERY_INFO" | grep -o '[0-9]*')" || [[ -z "${CASE}" ]]; then
-            CASE="$(get_ha_battery sensor.pixel_buds_case_battery_last)"
-        fi
-
         RIGHT="$(grep "right bud:" <<< "$BATTERY_INFO" | grep -o '[0-9]*')"
     fi
 }
