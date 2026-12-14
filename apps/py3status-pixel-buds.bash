@@ -49,10 +49,12 @@ format_battery() {
     local LABEL="$1"
     local VALUE="$2"
 
+    echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}%"
+
     if [[ "$LABEL" = C && "$CASE_CHARGING" = on ]]; then
-        echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}% 🗲]"
+        echo -n "🗲]"
     else
-        echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}%]"
+        echo -n "]"
     fi
 }
 
