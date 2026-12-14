@@ -28,10 +28,13 @@ get_ha_battery() {
 
 get_disconnected_battery() {
     CASE="$(get_ha_battery sensor.pixel_buds_case_battery_last)"
+    CASE_CHARGING="$(get_ha_battery binary_sensor.pixel_buds_case_charging_last)"
 }
 
 get_connected_battery() {
     local BATTERY_INFO
+
+    CASE_CHARGING="$(get_ha_battery binary_sensor.pixel_buds_case_charging_last)"
 
     if ! BATTERY_INFO="$(pbpctrl show battery)"; then
         LEFT="$(get_ha_battery sensor.pixel_buds_left_battery_last)"
@@ -52,7 +55,11 @@ format_battery() {
     local LABEL="$1"
     local VALUE="$2"
 
-    echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}%]"
+    if [[ "$LABEL" = C && "$CASE_CHARGING" = on ]]; then
+        echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}% 🗲]"
+    else
+        echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}%]"
+    fi
 }
 
 add_battery_label() {
@@ -71,7 +78,7 @@ BATTERY_LABELS=()
 if ! bluetoothctl devices Connected | grep 'Pixel Buds Pro' &> /dev/null; then
     CONNECTED=0
     get_disconnected_battery
-    if [[ "$CASE" -le 50 ]]; then
+    if [[ "$CASE_CHARGING" = on || "$CASE" -le 50 ]]; then
         add_battery_label C "$CASE"
     fi
 else
