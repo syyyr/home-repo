@@ -54,8 +54,8 @@ format_battery() {
     if [[ "$LABEL" == C && "$CASE_CHARGING" == on ]]; then
         if [[ "$VALUE" -eq 100 ]]; then
             echo -n "✅]"
-            else
-        echo -n "🗲]"
+        else
+            echo -n "🗲]"
         fi
     else
         echo -n "]"
