@@ -52,6 +52,7 @@ format_battery() {
     echo -n "[\?color=lightblue&show ${LABEL}: ${VALUE}%"
 
     if [[ "$LABEL" == C && "$CASE_CHARGING" == on ]]; then
+        echo -n " "
         if [[ "$VALUE" -eq 100 ]]; then
             echo -n "✅]"
         else
