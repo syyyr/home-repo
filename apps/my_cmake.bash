@@ -270,8 +270,8 @@ if [[ "$CLANG" = 1 ]]; then
     CC="clang"
     CXX="clang++"
     LD="clang"
-    CFLAGS="-Xclang -fno-pch-timestamp"
-    CXXFLAGS="-Xclang -fno-pch-timestamp"
+    CFLAGS="-Xclang -fno-pch-timestamp ${CFLAGS}"
+    CXXFLAGS="-Xclang -fno-pch-timestamp ${CXXFLAGS}"
 else
     CC="${CC:-}"
     CXX="${CXX:-}"
