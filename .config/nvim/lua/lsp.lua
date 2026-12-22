@@ -165,6 +165,7 @@ for _, lsp_def in ipairs({
             },
         },
     }, 'no-enable'},
+    {'systemd_lsp'},
     {'qmlls', {
         filetypes = {'qml'},
         cmd = {'qmlls6', '-b', 'build'}
