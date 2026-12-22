@@ -26,7 +26,7 @@ PASTAS='🤔	thinking
 🤌	italy
 🤣	rofl
 😴	sleepy
-🥲	happy/tear/smiling/crying
+🥲	happy/tear/smile/smiling/crying
 🤤	spit/saliva/drooling
 😇	holy/halo
 😲	wow
