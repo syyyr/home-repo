@@ -308,7 +308,9 @@ local function make_ignore_diagnostics(original_handler, ignore_message, ignore_
         ignore_codes = {}
     end
     return function(namespace, bufnr, diagnostics, opts)
+        ---@param diagnostic { code: unknown, message: string }
         local filtered_diagnostics = vim.iter(diagnostics):filter(function(diagnostic)
+            ---@param x string
             local passes_msg = vim.iter(ignore_message):all(function(x)
                 return not string.find(string.lower(diagnostic.message), x)
             end)

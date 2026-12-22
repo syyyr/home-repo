@@ -93,8 +93,14 @@ syyyr.xnoremap('<', '<gv')
 syyyr.nnoremap('*', '*N')
 syyyr.nnoremap('#', '#N')
 
+---@param mode string
+---@param lhs string
+---@return vim.api.keyset.get_keymap
 local function fetch_orig_mapping(mode, lhs)
-    return vim.iter(vim.api.nvim_get_keymap(mode)):find(function(keymap) return keymap.lhs == lhs end).callback
+    ---@param keymap vim.api.keyset.get_keymap
+    return vim.iter(vim.api.nvim_get_keymap(mode)):find(function(keymap)
+        return keymap.lhs == lhs end
+    ).callback
 end
 local old_v_star = fetch_orig_mapping('x', '*')
 local old_v_hash = fetch_orig_mapping('x', '#')

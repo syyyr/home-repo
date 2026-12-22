@@ -13,6 +13,7 @@ end
 local syyyr = require('syyyr')
 
 local function have_qt()
+    ---@param needle string
     return vim.iter({'#include <Q', 'QString', 'QDateTime'}):any(function(needle)
         return vim.fn.search(needle, 'nw') ~= 0
     end)
